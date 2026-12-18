@@ -120,7 +120,7 @@ async def fetch_visits(place_code: str, start: datetime, end: datetime):
     url = "https://app.product-me.eu/api/v1/clientApi/get-visits/getVisitsBy5Minutes"
     headers = {"x-api-key": f"{API_KEY}", "content-type": "application/json"}
     payload = {
-        "storeCodes": [place_code],
+        "storeCodes": [place_code], # place_code = dining-auth
         "from": to_api_time(start),
         "to": to_api_time(end),
         "splitByGender": False,

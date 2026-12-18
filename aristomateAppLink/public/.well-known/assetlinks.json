@@ -49,6 +49,16 @@
   "relation": ["delegate_permission/common.handle_all_urls"],
   "target" : { "namespace": "android_app", "package_name": "app.aristomate.gr",
                "sha256_cert_fingerprints": ["BB:08:03:26:FF:DB:D3:26:0A:ED:FC:84:6A:B3:E9:9E:92:40:F1:CC:7A:E7:0C:26:97:15:F2:0F:3B:FD:B5:D3"] }
+},
+{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target" : { "namespace": "android_app", "package_name": "gr.auth.aristomatefaculty",
+               "sha256_cert_fingerprints": ["2A:E1:A4:B4:0C:CA:15:72:EA:2B:44:85:72:7E:98:DF:5A:07:20:9D:27:28:C6:D1:4C:FF:92:B4:A2:5C:BC:EA"] }
+},
+{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target" : { "namespace": "android_app", "package_name": "gr.auth.aristomatefaculty",
+               "sha256_cert_fingerprints": ["D9:4F:12:38:14:27:AE:2E:50:27:69:8B:E7:BA:67:E6:78:5E:E9:26:03:74:2F:A3:B0:1E:78:D0:C3:3B:18:1A"] }
 }
 ]
 

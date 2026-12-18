@@ -38,7 +38,7 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 font-sans text-gray-800 flex items-center justify-center min-h-screen p-4">
+<body id="maincontent" class="bg-slate-50 font-sans text-gray-800 flex items-center justify-center min-h-screen p-4">
 
     <!-- Main container card -->
     <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 w-full max-w-md text-center">
@@ -53,15 +53,23 @@
         
         <!-- Main Status Message -->
         <h1 class="text-2xl font-bold text-slate-800 mb-2">Authentication Successful</h1>
-        <p class="text-slate-600 mb-6">Please wait while we redirect you back to the application.</p>
+        <p  id="pleasewait" class="text-slate-600 mb-6">Please wait while we redirect you back to the application.</p>
         
         <!-- Animated Spinner -->
-        <div class="flex justify-center items-center mb-8">
+        <div id="spinner" class="flex justify-center items-center mb-8">
             <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-primary"></div>
         </div>
-        
+
+        <!-- Manual redirect button -->
+        <p class="text-sm text-slate-500 mb-2">App didn't open?</p>
+        <button onclick="window.location.href = autoRedirectURL + window.location.search" 
+            class="bg-primary text-white text-sm font-medium py-2 px-4 rounded-lg w-full hover:opacity-90 transition-opacity">
+                Open app
+        </button>
+
+
         <!-- Developer Tools Section (Accordion) -->
-        <div class="mt-8 pt-4 border-t border-slate-200">
+        <div class="mt-8 pt-4 border-t border-slate-200" style="display:none">
             <details class="group">
                 <!-- Accordion Header -->
                 <summary class="list-none flex justify-between items-center cursor-pointer group-open:mb-3 transition-all">
@@ -97,6 +105,7 @@
         const DEVURL = "http://localhost:5173/login";
         const DEVURL_PREVIEW = "http://localhost:4173/login";
         const DEFAULT_REDIRECT_INTERVAL = 1000; // 1 second
+        let redirect_setting = true;
 
         // --- Core Redirect Logic ---
         const params = new URLSearchParams(window.location.search);
@@ -104,9 +113,17 @@
         let autoRedirectURL = PREVIEWURL;
         try {
             const stateObject = state_b64 ? JSON.parse(atob(decodeURIComponent(state_b64))) : undefined;
+            // document.getElementById("maincontent").innerHTML = JSON.stringify(stateObject)
             if (stateObject.production && stateObject.ios) {
                 autoRedirectURL = "app.aristomate.gr://authsso/callback";
-            } else {
+            }
+            else if (stateObject.mobile && stateObject.production){
+                redirect_setting = false;
+                autoRedirectURL = "app.aristomate.gr://authsso/callback";
+                document.getElementById("pleasewait").style.display = "none";
+                document.getElementById("spinner").style.display = "none";
+            }
+            else {
                 autoRedirectURL = (stateObject.production === false) ? DEVURL : PREVIEWURL;
             }
         } catch (error) {
@@ -136,25 +153,26 @@
         }
 
         // Start the 2-second timer for the automatic redirect on page load.
-        
-        // Variable to store the timeout ID so we can cancel it if needed
-        let redirectTimeout;
+        if (redirect_setting == true){
+            // Variable to store the timeout ID so we can cancel it if needed
+            let redirectTimeout;
 
-        // Start the 2-second timer for the automatic redirect on page load.
-        redirectTimeout = setTimeout(autoRedirectToPreviewLogin, DEFAULT_REDIRECT_INTERVAL);
+            // Start the 2-second timer for the automatic redirect on page load.
+            redirectTimeout = setTimeout(autoRedirectToPreviewLogin, DEFAULT_REDIRECT_INTERVAL);
 
-        // Listen for accordion state changes
-        document.querySelector('details').addEventListener('toggle', function(e) {
-            if (e.target.open) {
-                // Accordion is expanded - cancel the redirect
-                console.log("Accordion expanded, canceling auto-redirect.");
-                clearTimeout(redirectTimeout);
-            } else {
-                // Accordion is collapsed - restart the redirect timer
-                console.log("Accordion collapsed, restarting auto-redirect timer.");
-                redirectTimeout = setTimeout(autoRedirectToPreviewLogin, DEFAULT_REDIRECT_INTERVAL);
-            }
-        });
+            // Listen for accordion state changes
+            document.querySelector('details').addEventListener('toggle', function(e) {
+                if (e.target.open) {
+                    // Accordion is expanded - cancel the redirect
+                    console.log("Accordion expanded, canceling auto-redirect.");
+                    clearTimeout(redirectTimeout);
+                } else {
+                    // Accordion is collapsed - restart the redirect timer
+                    console.log("Accordion collapsed, restarting auto-redirect timer.");
+                    redirectTimeout = setTimeout(autoRedirectToPreviewLogin, DEFAULT_REDIRECT_INTERVAL);
+                }
+            });
+        }
 
 
         // --- Developer Button Functions ---
