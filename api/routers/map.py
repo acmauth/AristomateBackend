@@ -89,10 +89,14 @@ def get_valid_token():
 @router.get("/get_gis_token")
 async def getToken():
     """Proxy a request - returns a valid GIS token"""
-    token_data = get_valid_token()
+    #token_data = get_valid_token()
+    #return {
+    #    "token": token_data['token'],
+    #    "expires": token_data['expires']
+    #}
     return {
-        "token": token_data['token'],
-        "expires": token_data['expires']
+        "token": "",
+        "expires": -1
     }
 
 @router.get("/get_detailed_buildings")
